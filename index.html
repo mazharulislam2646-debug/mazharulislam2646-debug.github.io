@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chandpara Government School - Result Portal</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #16a34a;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 28px 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      margin-top: 6px;
+      font-size: 0.98rem;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+
+    .search-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(15, 76, 129, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+
+    .search-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+      color: var(--primary-dark);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 12px;
+    }
+
+    input, select, button {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+    }
+
+    input, select {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.15);
+    }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .error {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      display: none;
+    }
+
+    .marksheet {
+      margin-top: 24px;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e2e8f0;
+      display: none;
+    }
+
+    .sheet-header {
+      text-align: center;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .sheet-header h3 {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+    }
+
+    .student-info {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 20px;
+      margin-bottom: 20px;
+      font-size: 0.96rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: #eff6ff;
+      color: var(--primary-dark);
+    }
+
+    .summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #f8fafc;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      font-weight: 600;
+    }
+
+    .status-pass {
+      color: var(--accent);
+    }
+
+    .actions {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .print-btn {
+      background: var(--accent);
+    }
+
+    .print-btn:hover {
+      background: #15803d;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 24px 16px 36px;
+    }
+
+    @media (max-width: 680px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .student-info {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      header, .search-card, .actions, footer {
+        display: none !important;
+      }
+      .marksheet {
+        display: block !important;
+        box-shadow: none;
+        border: none;
+        margin: 0;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Chandpara Government School</h1>
+    <p>Official Examination Result Portal &bull; Academic Year 2026</p>
+  </header>
+
+  <main class="container">
+    <section class="search-card">
+      <h2>Check Examination Result</h2>
+      <form id="resultForm" class="form-grid">
+        <input type="text" id="rollInput" placeholder="Enter Roll Number (e.g. 101)" required />
+        <select id="examSelect">
+          <option value="Annual Examination 2026">Annual Examination 2026</option>
+          <option value="Half-Yearly Examination 2026">Half-Yearly Examination 2026</option>
+        </select>
+        <button type="submit">Search Result</button>
+      </form>
+      <p class="hint">Demo roll numbers: <strong>101</strong>, <strong>102</strong>, <strong>103</strong></p>
+      <div id="errorBox" class="error"></div>
+    </section>
+
+    <section id="marksheet" class="marksheet">
+      <div class="sheet-header">
+        <h3>Chandpara Government School</h3>
+        <p id="sheetExam">Annual Examination 2026</p>
+      </div>
+
+      <div class="student-info">
+        <div><strong>Student Name:</strong> <span id="stName"></span></div>
+        <div><strong>Roll Number:</strong> <span id="stRoll"></span></div>
+        <div><strong>Class:</strong> <span id="stClass"></span></div>
+        <div><strong>Section:</strong> <span id="stSection"></span></div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Full Marks</th>
+            <th>Marks Obtained</th>
+            <th>Grade</th>
+          </tr>
+        </thead>
+        <tbody id="marksBody"></tbody>
+      </table>
+
+      <div class="summary">
+        <div>Total Marks: <span id="totalMarks"></span></div>
+        <div>GPA: <span id="gpaValue"></span></div>
+        <div>Status: <span id="statusValue" class="status-pass"></span></div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="print-btn" onclick="window.print()">Print Marksheet</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Chandpara Government School. All rights reserved.
+  </footer>
+
+  <script>
+    // Replace or expand this dataset with your school's actual student marks
+    const resultsDB = {
+      "101": {
+        name: "Rafiqul Islam",
+        className: "Class 9",
+        section: "A",
+        subjects: [
+          { name: "English", full: 100, obtained: 86 },
+          { name: "Mathematics", full: 100, obtained: 92 },
+          { name: "Physics", full: 100, obtained: 88 },
+          { name: "Chemistry", full: 100, obtained: 84 },
+          { name: "Biology", full: 100, obtained: 90 }
+        ]
+      },
+      "102": {
+        name: "Nusrat Jahan",
+        className: "Class 9",
+        section: "A",
+        subjects: [
+          { name: "English", full: 100, obtained: 91 },
+          { name: "Mathematics", full: 100, obtained: 87 },
+          { name: "Physics", full: 100, obtained: 82 },
+          { name: "Chemistry", full: 100, obtained: 89 },
+          { name: "Biology", full: 100, obtained: 93 }
+        ]
+      },
+      "103": {
+        name: "Tanvir Ahmed",
+        className: "Class 9",
+        section: "B",
+        subjects: [
+          { name: "English", full: 100, obtained: 74 },
+          { name: "Mathematics", full: 100, obtained: 68 },
+          { name: "Physics", full: 100, obtained: 71 },
+          { name: "Chemistry", full: 100, obtained: 76 },
+          { name: "Biology", full: 100, obtained: 79 }
+        ]
+      }
+    };
+
+    function getGrade(marks) {
+      if (marks >= 80) return "A+";
+      if (marks >= 70) return "A";
+      if (marks >= 60) return "A-";
+      if (marks >= 50) return "B";
+      if (marks >= 40) return "C";
+      return "F";
+    }
+
+    function getPoint(marks) {
+      if (marks >= 80) return 5.0;
+      if (marks >= 70) return 4.0;
+      if (marks >= 60) return 3.5;
+      if (marks >= 50) return 3.0;
+      if (marks >= 40) return 2.0;
+      return 0.0;
+    }
+
+    const form = document.getElementById("resultForm");
+    const rollInput = document.getElementById("rollInput");
+    const examSelect = document.getElementById("examSelect");
+    const errorBox = document.getElementById("errorBox");
+    const marksheet = document.getElementById("marksheet");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const roll = rollInput.value.trim();
+      const student = resultsDB[roll];
+
+      if (!student) {
+        marksheet.style.display = "none";
+        errorBox.style.display = "block";
+        errorBox.textContent = `No result found for Roll Number "${roll}". Try 101, 102, or 103.`;
+        return;
+      }
+
+      errorBox.style.display = "none";
+      document.getElementById("sheetExam").textContent = examSelect.value;
+      document.getElementById("stName").textContent = student.name;
+      document.getElementById("stRoll").textContent = roll;
+      document.getElementById("stClass").textContent = student.className;
+      document.getElementById("stSection").textContent = student.section;
+
+      const tbody = document.getElementById("marksBody");
+      tbody.innerHTML = "";
+
+      let totalObtained = 0;
+      let totalFull = 0;
+      let pointSum = 0;
+      let failed = false;
+
+      student.subjects.forEach((sub) => {
+        const grade = getGrade(sub.obtained);
+        const point = getPoint(sub.obtained);
+        if (grade === "F") failed = true;
+
+        totalObtained += sub.obtained;
+        totalFull += sub.full;
+        pointSum += point;
+
+        const row = `
+          <tr>
+            <td>${sub.name}</td>
+            <td>${sub.full}</td>
+            <td>${sub.obtained}</td>
+            <td>${grade}</td>
+          </tr>
+        `;
+        tbody.insertAdjacentHTML("beforeend", row);
+      });
+
+      const gpa = failed ? "0.00" : (pointSum / student.subjects.length).toFixed(2);
+      const statusEl = document.getElementById("statusValue");
+
+      document.getElementById("totalMarks").textContent = `${totalObtained} / ${totalFull}`;
+      document.getElementById("gpaValue").textContent = gpa;
+
+      if (failed) {
+        statusEl.textContent = "FAILED";
+        statusEl.className = "";
+        statusEl.style.color = "#b91c1c";
+      } else {
+        statusEl.textContent = "PASSED";
+        statusEl.className = "status-pass";
+        statusEl.style.color = "";
+      }
+
+      marksheet.style.display = "block";
+    });
+  </script>
+</body>
+</html>
